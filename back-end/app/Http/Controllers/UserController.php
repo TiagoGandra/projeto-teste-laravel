@@ -15,7 +15,7 @@ class UserController extends Controller
      */
     public function index()
     {
-        $users = User::all();
+        $users = User::with('books')->latest()->take(50)->get();
         return response()->json($users, 200);
     }
 
